@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🏨 Otel Rezervasyon Sistemi
 
 ASP.NET Core MVC kullanılarak geliştirilmiş web tabanlı otel rezervasyon uygulamasıdır. Sistem, otel rezervasyonlarının yönetilmesini, kayıtların filtrelenmesini ve silinen rezervasyonların geri yüklenmesini sağlar.
@@ -63,3 +64,69 @@ Update-Database
 ## 👩‍💻 Geliştirici
 
 Otel Rezervasyon Sistemi Projesi
+=======
+\# Otel Rezervasyon Sistemi
+
+
+
+ASP.NET Core MVC kullanılarak geliştirilmiş web tabanlı otel rezervasyon yönetim sistemidir.
+
+
+
+\## Kullanılan Teknolojiler
+
+\- C#
+
+\- ASP.NET Core MVC
+
+\- Entity Framework Core
+
+\- SQL Server LocalDB
+
+\- HTML, CSS, Bootstrap
+
+\- Git ve GitHub
+
+
+
+\## Proje Özellikleri
+
+\- Admin ve kullanıcı giriş sistemi
+
+\- Rezervasyon ekleme, listeleme ve düzenleme
+
+\- Rezervasyon silme (Soft Delete)
+
+\- Silinen rezervasyonları listeleme
+
+\- Silinen rezervasyonları geri yükleme
+
+\- Tarih çakışması kontrolü
+
+\- Rezervasyon arama ve filtreleme
+
+
+
+\## Soft Delete
+
+Silinen rezervasyonlar veritabanından tamamen kaldırılmaz. IsDeleted alanı ile silinme durumu, DeletedAt alanı ile silinme tarihi tutulur. Silinen kayıtlar ayrı sayfada görüntülenebilir ve geri yüklenebilir.
+
+
+
+\## Kurulum
+
+1\. Projeyi Visual Studio ile açın.
+
+2\. Veritabanı bağlantı ayarlarını yapılandırın.
+
+3\. Package Manager Console üzerinden `Update-Database` komutunu çalıştırın.
+
+4\. Projeyi başlatın.
+
+
+
+\## Geliştirici
+
+Melisa Eskin
+
+>>>>>>> c2a771d (README eklendi)
