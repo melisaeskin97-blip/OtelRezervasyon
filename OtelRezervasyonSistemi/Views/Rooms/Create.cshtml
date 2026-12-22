@@ -1,0 +1,45 @@
+﻿@model OtelRezervasyonSistemi.Models.Oda
+
+@{
+    ViewData["Title"] = "Yeni Oda Ekle";
+}
+
+<div class="container mt-4">
+    <h2>Yeni Oda Ekle</h2>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="OdaNumarasi" class="form-label">Oda Numarası</label>
+            <input asp-for="OdaNumarasi" class="form-control" />
+            <span asp-validation-for="OdaNumarasi" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="OdaTuru" class="form-label">Oda Türü</label>
+            <select asp-for="OdaTuru" class="form-select">
+                <option value="">Oda türü seçiniz</option>
+                <option value="Tek Kişilik">Tek Kişilik</option>
+                <option value="Çift Kişilik">Çift Kişilik</option>
+                <option value="Suit">Suit</option>
+                <option value="Aile Odası">Aile Odası</option>
+            </select>
+            <span asp-validation-for="OdaTuru" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Fiyat" class="form-label">Gecelik Fiyat (TL)</label>
+            <input asp-for="Fiyat" type="number" min="0" step="0.01" class="form-control" />
+            <span asp-validation-for="Fiyat" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="MusaitMi" class="form-check-input" />
+            <label asp-for="MusaitMi" class="form-check-label">Oda müsait</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Odayı Kaydet</button>
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </form>
+</div>

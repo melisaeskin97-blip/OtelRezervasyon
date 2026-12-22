@@ -1,0 +1,69 @@
+﻿@model IEnumerable<OtelRezervasyonSistemi.Models.Rezervasyon>
+
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+}
+
+<div class="container mt-4">
+    <h2>Rezervasyon Listesi</h2>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            + Yeni Rezervasyon
+        </a>
+    </p>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Müşteri Adı</th>
+                <th>Oda ID</th>
+                <th>Giriş Tarihi</th>
+                <th>Çıkış Tarihi</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var rezervasyon in Model)
+            {
+                <tr>
+                    <td>@rezervasyon.MusteriAdi</td>
+                    <td>@rezervasyon.OdaId</td>
+                    <td>@rezervasyon.GirisTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@rezervasyon.CikisTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        @if (rezervasyon.Durum == "Beklemede")
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Beklemede
+                            </span>
+                        }
+                        else if (rezervasyon.Durum == "Onaylandı")
+                        {
+                            <span class="badge bg-success">
+                                Onaylandı
+                            </span>
+                        }
+                        else if (rezervasyon.Durum == "İptal Edildi")
+                        {
+                            <span class="badge bg-danger">
+                                İptal Edildi
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @rezervasyon.Durum
+                            </span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+        Ana Sayfaya Dön
+    </a>
+</div>

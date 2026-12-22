@@ -1,0 +1,48 @@
+﻿@model OtelRezervasyonSistemi.Models.Rezervasyon
+
+@{
+    ViewData["Title"] = "Yeni Rezervasyon";
+}
+
+<div class="container mt-4">
+    <h2>Yeni Rezervasyon Oluştur</h2>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="MusteriAdi" class="form-label">Müşteri Adı Soyadı</label>
+            <input asp-for="MusteriAdi" class="form-control" />
+            <span asp-validation-for="MusteriAdi" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="OdaId" class="form-label">Oda Seçiniz</label>
+            <select asp-for="OdaId" class="form-select">
+                <option value="">Oda seçiniz</option>
+                @foreach (var oda in ViewBag.Odalar)
+                {
+                    <option value="@oda.Id">
+                        Oda @oda.OdaNumarasi - @oda.OdaTuru - @oda.Fiyat TL
+                    </option>
+                }
+            </select>
+            <span asp-validation-for="OdaId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="GirisTarihi" class="form-label">Giriş Tarihi</label>
+            <input asp-for="GirisTarihi" type="date" class="form-control" />
+            <span asp-validation-for="GirisTarihi" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CikisTarihi" class="form-label">Çıkış Tarihi</label>
+            <input asp-for="CikisTarihi" type="date" class="form-control" />
+            <span asp-validation-for="CikisTarihi" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Rezervasyon Oluştur</button>
+        <a asp-action="Index" class="btn btn-secondary">Rezervasyon Listesi</a>
+    </form>
+</div>
